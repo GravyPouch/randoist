@@ -58,4 +58,4 @@ For public or shared deployments, do not ask users to paste personal tokens into
 
 ## Notes
 
-The page needs to stay open for timers, Todoist check-in polling, and auto-completion to run immediately. If Randoist is closed, Todoist can still show the scheduled check-in task, and Randoist will process a completed check-in task when the app is opened again. PWA install support is included, but reliable background notifications would require a push/backend service.
+The page needs to stay open for timers, Todoist check-in polling, and auto-completion to run immediately. If Randoist is closed, Todoist can still show the scheduled check-in task, and Randoist will process a completed check-in task when the app is opened again. PWA install support is included.
