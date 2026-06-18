@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randoist</title>
+  <meta name="theme-color" content="#c23b22" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Randoist">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main id="app" class="app locked">
+    <header id="masthead" class="masthead">
+      <div class="masthead-copy">
+        <div class="masthead-brand">
+          <img class="masthead-logo" src="icons/icon.png" alt="" aria-hidden="true">
+          <h1>Randoist</h1>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Enter a Todoist API token to start.</p>
+      </div>
+      <button id="logoutButton" type="button" class="secondary logout-button" aria-label="Log out" title="Log out">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 6H6.5A1.5 1.5 0 0 0 5 7.5v9A1.5 1.5 0 0 0 6.5 18H10" />
+          <path d="M14 8l4 4-4 4" />
+          <path d="M18 12H9" />
+        </svg>
+      </button>
+    </header>
+
+    <section id="authPanel" class="panel auth-panel" aria-labelledby="auth-title">
+      <div class="auth-copy">
+        <div class="brand-lockup">
+          <img src="icons/icon-192.png" alt="" aria-hidden="true">
+          <span>Randoist</span>
+        </div>
+        <h2 id="auth-title">Do you ever need to get stuff done but don't know what?</h2>
+        <p class="auth-lede">Connect Todoist, roll your due and overdue all-day tasks, then let Randoist choose the next
+          thing and hold you to a timer.</p>
+        <div class="how-it-works" aria-label="How Randoist works">
+          <div class="detail-card">
+            <span class="step-number">1.</span>
+            <strong>Roll due and overdue all-day tasks</strong>
+          </div>
+          <div class="detail-card">
+            <span class="step-number">2.</span>
+            <strong>Let Randoist pick what to do next</strong>
+          </div>
+          <div class="detail-card">
+            <span class="step-number">3.</span>
+            <strong>Start a timer and follow through</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-card">
+        <div class="token-row">
+          <label class="field">
+            <span>Todoist API token</span>
+            <input id="tokenInput" type="password" autocomplete="off" spellcheck="false"
+              placeholder="Paste personal API token">
+          </label>
+          <button id="saveTokenButton" type="button" class="primary">Save</button>
+          <button id="demoButton" type="button" class="secondary">Demo</button>
+        </div>
+        <p class="hint">No data leaves your device.</p>
+      </div>
+
+      <a class="api-help-card" href="https://www.todoist.com/help/articles/find-your-api-token-Jpzx9IIlB"
+        target="_blank" rel="noreferrer">
+        <span>
+          <strong>Need the API key?</strong>
+          <small>Todoist's guide shows where to copy your personal API token.</small>
+        </span>
+        <span class="api-help-action">Open guide</span>
+      </a>
+    </section>
+
+    <section class="roll-zone requires-token" aria-labelledby="roll-title">
+
+      <button id="dieButton" type="button" class="die" disabled aria-label="Roll die">
+        <span id="dieFace">?</span>
+      </button>
+      <div class="roll-actions">
+        <button id="rollButton" type="button" class="primary" disabled>Roll die</button>
+      </div>
+    </section>
+
+    <section id="selectedPanel" class="panel selected-panel requires-token" aria-labelledby="selected-title" hidden>
+      <div class="section-heading">
+        <h2 id="selected-title">Selected</h2>
+        <div class="selected-actions">
+          <button id="skipTaskButton" type="button" class="secondary">Skip</button>
+          <a id="taskLink" href="#" target="_blank" rel="noreferrer" hidden>Open</a>
+        </div>
+      </div>
+      <p id="selectedTask" class="task-title"></p>
+      <p id="selectedMeta" class="meta"></p>
+      <div class="duration-row">
+        <div class="field compact">
+          <span>How long will this take?</span>
+          <div class="stepper" role="group" aria-label="Duration in minutes">
+            <button id="decreaseDurationButton" type="button" class="step-button"
+              aria-label="Decrease duration by 5 minutes">-</button>
+            <input id="durationInput" type="number" min="5" step="5" inputmode="numeric" value="5"
+              aria-label="Duration in minutes">
+            <button id="increaseDurationButton" type="button" class="step-button"
+              aria-label="Increase duration by 5 minutes">+</button>
+          </div>
+        </div>
+        <button id="startTimerButton" type="button" class="primary">Start</button>
+      </div>
+    </section>
+
+    <section id="timerPanel" class="panel timer-panel requires-token" aria-labelledby="timer-title" hidden>
+      <div class="section-heading">
+        <h2 id="timer-title">Timer</h2>
+      </div>
+      <p id="timerTask" class="task-title"></p>
+      <div class="timer-grid">
+        <div>
+          <span class="metric-value" id="notifyAt">--</span>
+          <span class="metric-label">ask</span>
+        </div>
+        <div>
+          <span class="metric-value" id="autoAt">--</span>
+          <span class="metric-label">auto-complete</span>
+        </div>
+        <div>
+          <span class="metric-value" id="timeLeft">--</span>
+          <span class="metric-label">left</span>
+        </div>
+      </div>
+      <progress id="timerProgress" max="100" value="0"></progress>
+      <div class="timer-actions" role="group" aria-label="Timer actions">
+        <button id="extendTimerButton" type="button" class="secondary">Extend 5 min</button>
+        <button id="completeTimerButton" type="button" class="primary">Complete</button>
+        <button id="cancelTimerButton" type="button" class="secondary">Cancel</button>
+      </div>
+      <div id="responseActions" class="response-actions" hidden>
+        <button id="notDoneButton" type="button" class="secondary">Not done</button>
+      </div>
+    </section>
+
+    <section class="panel queue-panel requires-token" aria-labelledby="queue-title">
+      <div class="section-heading">
+        <h2 id="queue-title">Tasks</h2>
+      </div>
+      <ul id="taskList" class="task-list">
+        <li class="empty">No tasks loaded.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" role="status" aria-label="Loading tasks" hidden>
+    <div class="loading-spinner" aria-hidden="true"></div>
+  </div>
+
+  <div id="skipConfirmModal" class="modal-overlay" role="presentation" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="skip-confirm-title"
+      aria-describedby="skip-confirm-message">
+      <h2 id="skip-confirm-title">Are you sure?</h2>
+      <p id="skip-confirm-message">Skipping a task mostly defeats the purpose of this site.</p>
+      <div class="modal-actions">
+        <button id="cancelSkipButton" type="button" class="secondary">Cancel</button>
+        <button id="confirmSkipButton" type="button" class="primary">Skip task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
