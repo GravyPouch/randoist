@@ -1,4 +1,5 @@
 # Randoist
+<img width="551" height="982" alt="image" src="https://github.com/user-attachments/assets/c2abc251-677f-4aca-bc28-b848f413b0c0" />
 
 Randoist is a small browser app for picking a random Todoist task from tasks that are overdue or due today.
 
